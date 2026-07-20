@@ -1,0 +1,11 @@
+=== FINDINGS (Experiment 1: convergence & power) ===
+Config: 5000 seat-rotated rounds, 300 ticks, seed 12345.
+
+A. GreedyBayes crushes 3 NoiseTraders by +$152.56/round (95% CI +/- $1.03 at 5000 rounds); per-round PnL is very noisy (sd ~ $37).
+   That edge is so large the CI clears zero after only ~2 rounds -- so 'is it > 0?' is easy.
+   The useful threshold is precision: resolving a $10/round difference (CI half-width < $5) needs ~192 rounds.
+B. Common random numbers: GreedyBayes(kicker=8.0) vs a small tweak (kicker=7.0, roughly a $12/round edge).
+   Running both bots on the SAME deals cuts the difference's 95% CI from +/-$1.33 to +/-$0.87 -- ~1.5x tighter (~2x fewer rounds).
+   The gain is modest, not 10x, and that's the real lesson: CRN only cancels SHARED noise. Figgie's market is reactive -- changing the bot
+   changes opponents' fills and the whole book -- so the two trajectories only correlate 0.59 on a shared deal. CRN's benefit
+   scales with that correlation: near-identical variants pair almost perfectly, large strategy changes barely pair at all.
