@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "figgie-sim"
+version = "0.2.0"
+description = "A faithful Figgie simulator and bot-development framework."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+figgie = "figgie.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["figgie*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
