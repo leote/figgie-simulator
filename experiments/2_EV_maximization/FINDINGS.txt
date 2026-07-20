@@ -1,0 +1,13 @@
+=== FINDINGS (Experiment 2: EV maximization) ===
+Config: 300 common-random-number rounds/config, 300 ticks, seed 2025.
+
+Mix (1 GB + 2 Noise):
+  stock GreedyBayes (buy=0.8, sell=1.3, kicker=8) -> $+89.7/round.
+  best aggression -> $+97.9/round @ buy=0.9, sell=1.2 (kicker=8); then best kicker=8 -> $+97.9 +/- 6.9.
+Self-play (3 GB):
+  stock GreedyBayes (buy=0.8, sell=1.3, kicker=8) -> $-1.6/round.
+  best aggression -> $+8.2/round @ buy=0.6, sell=1.0 (kicker=8); then best kicker=8 -> $+8.2 +/- 5.6.
+
+Takeaway: the EV-maximizing strategy DEPENDS on the field, and the edge shrinks sharply
+as opponents get smarter (Mix vs Self-play) -- a single 'optimal' bot tuned against
+weak opponents does not stay optimal against strong ones.
